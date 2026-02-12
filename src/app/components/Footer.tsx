@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Mail, MapPin, Phone, Linkedin, Twitter, Github } from "lucide-react";
+import Logo from "./Logo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,6 +10,7 @@ export default function Footer() {
       { name: "About Us", path: "/about" },
       { name: "Careers", path: "/careers" },
       { name: "Blog", path: "/blog" },
+      { name: "Case Studies", path: "/case-studies" },
       { name: "Contact", path: "/contact" }
     ],
     Services: [
@@ -18,7 +20,7 @@ export default function Footer() {
       { name: "Cloud & DevOps", path: "/services" }
     ],
     Resources: [
-      { name: "Case Studies", path: "/projects" },
+      { name: "Projects", path: "/projects" },
       { name: "Pricing", path: "/pricing" },
       { name: "Privacy Policy", path: "/privacy" },
       { name: "Terms of Service", path: "/terms" }
@@ -33,14 +35,8 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-600 to-purple-900 flex items-center justify-center">
-                <span className="text-2xl font-bold">N</span>
-              </div>
-              <div>
-                <div className="text-xl font-bold">NEXUS SOCIETY</div>
-                <div className="text-xs text-purple-400 font-mono">Engineering the Future</div>
-              </div>
+            <Link to="/" className="inline-block mb-4">
+              <Logo />
             </Link>
             <p className="text-gray-400 mb-6 leading-relaxed">
               Enterprise-grade full-stack development company building scalable AI-powered systems 

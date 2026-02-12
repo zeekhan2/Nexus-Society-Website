@@ -102,8 +102,9 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-semibold mb-1">Location</h3>
                       <p className="text-gray-400 text-sm">
-                        Old bara Road, Near Airport<br />
-                        Peshawar, Pakistan<br />
+                        South Canal Road,<br />
+                        Peshawar, Pakistan, 25000<br />
+                        Remote-First Company
                       </p>
                     </div>
                   </div>
@@ -116,7 +117,7 @@ export default function ContactPage() {
                       <h3 className="font-semibold mb-1">Email</h3>
                       <p className="text-gray-400 text-sm">
                         inu.nexussociety1@gmail.com<br />
-                        projects@nexussociety.com
+                        
                       </p>
                     </div>
                   </div>

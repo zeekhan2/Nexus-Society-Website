@@ -7,16 +7,14 @@ export default function AboutPage() {
     {
       name: "Mujeeb ur Rehman",
       role: "Founder & CEO",
-      bio: "Visionary leader with years of experience in enterprise software development",
-      expertise: ["Full-Stack", "AI/ML", "Cloud Architecture", "Product Strategy", "Project Management"],
-      imgsrc: "./MujeeburRehman.jpeg"
+      bio: "Visionary leader with 10+ years in enterprise software development",
+      expertise: ["Full-Stack", "AI/ML", "Cloud Architecture"]
     },
     {
       name: "Zeeshan",
       role: "Co-Founder & CTO",
       bio: "Technology architect specializing in scalable systems",
-      expertise: ["Flutter Development", "System Design", "Security", "AI Integration", "Full Stack Development"],
-      imgsrc: "./ZeeshanMumtaz.png"
+      expertise: ["DevOps", "System Design", "Security"]
     }
   ];
 
@@ -218,14 +216,9 @@ export default function AboutPage() {
                 transition={{ delay: index * 0.2 }}
                 className="glass-panel glow-border p-10 rounded-2xl"
               >
-               <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-600 to-purple-900 mx-auto mb-6 flex items-center justify-center overflow-hidden">
-  <img
-    src={founder.imgsrc}
-    alt=""
-    className="w-full h-full object-cover rounded-full"
-  />
-</div>
-
+                <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-600 to-purple-900 mx-auto mb-6 flex items-center justify-center text-5xl">
+                  👨‍💼
+                </div>
                 <h3 className="text-3xl font-bold text-center mb-2">{founder.name}</h3>
                 <p className="text-purple-400 text-center mb-4 text-lg">{founder.role}</p>
                 <p className="text-gray-300 text-center mb-6">{founder.bio}</p>

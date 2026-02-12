@@ -1,5 +1,5 @@
-import { ExternalLink, Code2, Sparkles, Zap, Filter, TrendingUp, Users } from "lucide-react";
-import { motion } from "motion/react";
+import { ExternalLink, Code2, Sparkles, Zap, Filter, TrendingUp, Users, X } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { AnimatedCard, HoverCard, MagneticCard } from "../components/AnimatedCard";
@@ -18,6 +18,7 @@ interface Project {
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const categories = ["All", "Web App", "Mobile App", "AI/ML", "Enterprise", "SaaS"];
 
@@ -266,13 +267,15 @@ export default function ProjectsPage() {
                         </div>
 
                         {/* View Details Button */}
-                        <motion.div 
-                          className="flex items-center gap-2 text-purple-400 group-hover:text-purple-300 transition-colors mt-4"
-                          whileHover={{ x: 5 }}
-                        >
-                          <span className="text-sm font-semibold">View Details</span>
-                          <ExternalLink className="w-4 h-4" />
-                        </motion.div>
+                        <Link to={`/projects/${project.id}`} onClick={(e) => e.stopPropagation()}>
+                          <motion.div 
+                            className="flex items-center gap-2 text-purple-400 group-hover:text-purple-300 transition-colors mt-4 cursor-pointer"
+                            whileHover={{ x: 5 }}
+                          >
+                            <span className="text-sm font-semibold">View Details</span>
+                            <ExternalLink className="w-4 h-4" />
+                          </motion.div>
+                        </Link>
                       </div>
 
                       {/* Animated Border Glow */}
@@ -359,6 +362,189 @@ export default function ProjectsPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Project Detail Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-panel glow-border rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto relative"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-6 right-6 z-10 p-2 rounded-full glass-panel border border-purple-500/30 hover:border-purple-500/60 transition-all hover:rotate-90 duration-300"
+              >
+                <X className="w-6 h-6 text-purple-400" />
+              </button>
+
+              {/* Project Header Image */}
+              <div className="relative h-96 overflow-hidden rounded-t-2xl">
+                <ImageWithFallback
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className={`absolute inset-0 bg-gradient-to-t ${selectedProject.color} opacity-40`} />
+                <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                  <motion.span
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="inline-block px-4 py-2 glass-panel border border-purple-500/30 rounded-full text-sm mb-4"
+                  >
+                    {selectedProject.category}
+                  </motion.span>
+                  <motion.h2
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-5xl font-bold glow-text"
+                  >
+                    {selectedProject.title}
+                  </motion.h2>
+                </div>
+              </div>
+
+              {/* Project Content */}
+              <div className="p-8 md:p-12 space-y-8">
+                {/* Description */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                >
+                  <h3 className="text-2xl font-bold mb-4 text-purple-300">Project Overview</h3>
+                  <p className="text-lg text-gray-300 leading-relaxed">{selectedProject.description}</p>
+                </motion.div>
+
+                {/* Key Metrics */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                >
+                  <h3 className="text-2xl font-bold mb-6 text-purple-300">Key Metrics</h3>
+                  <div className="grid md:grid-cols-3 gap-6">
+                    {Object.entries(selectedProject.metrics).map(([key, value], i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.3 + i * 0.1 }}
+                        className="glass-panel glow-border p-6 rounded-xl text-center hover:scale-105 transition-transform"
+                      >
+                        <div className="text-4xl font-bold glow-text mb-2">{value}</div>
+                        <div className="text-gray-400 capitalize">{key}</div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* Tech Stack */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                >
+                  <h3 className="text-2xl font-bold mb-6 text-purple-300">Technology Stack</h3>
+                  <div className="flex flex-wrap gap-3">
+                    {selectedProject.tech.map((tech, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.5 + i * 0.05, type: "spring" }}
+                        className="px-5 py-3 glass-panel border border-purple-500/30 rounded-lg text-purple-300 font-semibold hover:border-purple-500/60 hover:scale-110 transition-all"
+                      >
+                        <Code2 className="w-4 h-4 inline mr-2" />
+                        {tech}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* Project Highlights */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                  className="glass-panel glow-box p-8 rounded-xl"
+                >
+                  <h3 className="text-2xl font-bold mb-6 text-purple-300">Project Highlights</h3>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 glass-panel rounded-lg border border-purple-500/30">
+                        <Zap className="w-6 h-6 text-purple-400" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-lg mb-2">High Performance</h4>
+                        <p className="text-gray-400">Optimized for speed and scalability with enterprise-grade architecture</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 glass-panel rounded-lg border border-purple-500/30">
+                        <Sparkles className="w-6 h-6 text-purple-400" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-lg mb-2">Modern UI/UX</h4>
+                        <p className="text-gray-400">Beautiful, intuitive interface designed for maximum user engagement</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 glass-panel rounded-lg border border-purple-500/30">
+                        <Code2 className="w-6 h-6 text-purple-400" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-lg mb-2">Clean Code</h4>
+                        <p className="text-gray-400">Maintainable, well-documented codebase following industry best practices</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 glass-panel rounded-lg border border-purple-500/30">
+                        <TrendingUp className="w-6 h-6 text-purple-400" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-lg mb-2">Proven Results</h4>
+                        <p className="text-gray-400">Delivered measurable business outcomes and ROI for our clients</p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* CTA Buttons */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.7 }}
+                  className="flex gap-4 justify-center pt-6"
+                >
+                  <Link to="/contact">
+                    <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-800 rounded-lg font-bold text-lg hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105">
+                      Start Similar Project
+                    </button>
+                  </Link>
+                  <button
+                    onClick={() => setSelectedProject(null)}
+                    className="px-8 py-4 glass-panel border border-purple-500/30 rounded-lg font-bold text-lg hover:border-purple-500/60 transition-all duration-300 hover:scale-105"
+                  >
+                    Close Details
+                  </button>
+                </motion.div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

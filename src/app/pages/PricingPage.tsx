@@ -6,7 +6,7 @@ export default function PricingPage() {
   const plans = [
     {
       name: "Starter",
-      price: "$10,000",
+      price: "$1000",
       period: "per project",
       description: "Perfect for small projects and MVPs",
       features: [
@@ -27,7 +27,7 @@ export default function PricingPage() {
     },
     {
       name: "Professional",
-      price: "$25,000",
+      price: "$10,000",
       period: "per project",
       description: "Most popular for growing businesses",
       features: [
@@ -71,12 +71,12 @@ export default function PricingPage() {
   ];
 
   const addons = [
-    { name: "AI Chatbot Integration", price: "$5,000" },
-    { name: "Payment Gateway Setup", price: "$2,000" },
+    { name: "AI Chatbot Integration", price: "$4,000" },
+    { name: "Payment Gateway Setup", price: "$1500" },
     { name: "Advanced Analytics", price: "$3,000" },
-    { name: "Multi-language Support", price: "$4,000" },
-    { name: "Mobile App (Additional)", price: "$8,000" },
-    { name: "Admin Dashboard", price: "$6,000" }
+    { name: "Multi-language Support", price: "$2,000" },
+    { name: "Mobile App (Additional)", price: "$6,000" },
+    { name: "Admin Dashboard", price: "$4,000" }
   ];
 
   return (

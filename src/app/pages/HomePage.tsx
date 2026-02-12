@@ -50,7 +50,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#0A0A0F] text-white overflow-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6">
+      <section className="relative min-h-screen flex items-center justify-center px-6 pt-32 md:pt-24">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           {/* Floating particles */}
           {[...Array(20)].map((_, i) => (
@@ -74,19 +74,8 @@ export default function HomePage() {
             />
           ))}
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-6 mt-10"
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-8">
-              
-            </span>
-          </motion.div>
-
           <motion.h1
-            className="text-6xl md:text-8xl font-bold mb-6 glow-text"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold mb-6 glow-text px-4"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.5 }}
@@ -100,9 +89,9 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="h-16 mb-12"
+            className="h-16 mb-12 px-4"
           >
-            <p className="text-xl md:text-2xl text-purple-300">
+            <p className="text-lg sm:text-xl md:text-2xl text-purple-300">
               <span className="text-purple-500 font-mono">&gt;</span> {typedText}
               <span className="inline-block w-0.5 h-6 bg-purple-500 ml-1 animate-pulse"></span>
             </p>
@@ -112,7 +101,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto"
+            className="text-base sm:text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto px-4"
           >
             Enterprise-grade full-stack development company building scalable AI-powered systems 
             for global enterprises. Where Innovation Meets Execution.
@@ -122,21 +111,21 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-wrap gap-4 justify-center"
+            className="flex flex-wrap gap-3 sm:gap-4 justify-center px-4"
           >
             <Link to="/projects">
-              <button className="group px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-800 rounded-lg font-semibold text-lg hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 flex items-center gap-2">
+              <button className="group px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-purple-600 to-purple-800 rounded-lg font-semibold text-base sm:text-lg hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 flex items-center gap-2">
                 Explore Our Work
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
             <Link to="/contact">
-              <button className="px-8 py-4 glass-panel glow-border rounded-lg font-semibold text-lg hover:bg-purple-500/10 transition-all duration-300">
+              <button className="px-6 sm:px-8 py-3 sm:py-4 glass-panel glow-border rounded-lg font-semibold text-base sm:text-lg hover:bg-purple-500/10 transition-all duration-300">
                 Start a Project
               </button>
             </Link>
             <Link to="/services">
-              <button className="px-8 py-4 border border-purple-500/30 rounded-lg font-semibold text-lg hover:border-purple-500 hover:bg-purple-500/5 transition-all duration-300">
+              <button className="px-6 sm:px-8 py-3 sm:py-4 border border-purple-500/30 rounded-lg font-semibold text-base sm:text-lg hover:border-purple-500 hover:bg-purple-500/5 transition-all duration-300">
                 Enter the Lab
               </button>
             </Link>
@@ -147,15 +136,15 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 1 }}
-            className="mt-20 max-w-2xl mx-auto glass-panel rounded-lg p-6 text-left border border-purple-500/20"
+            className="mt-12 sm:mt-16 md:mt-20 max-w-2xl mx-auto glass-panel rounded-lg p-4 sm:p-6 text-left border border-purple-500/20 mx-4"
           >
             <div className="flex items-center gap-2 mb-4">
               <div className="w-3 h-3 rounded-full bg-red-500"></div>
               <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
               <div className="w-3 h-3 rounded-full bg-green-500"></div>
-              <span className="ml-4 text-sm text-gray-400">nexus-terminal</span>
+              <span className="ml-4 text-xs sm:text-sm text-gray-400">nexus-terminal</span>
             </div>
-            <code className="text-sm text-purple-300 font-mono">
+            <code className="text-xs sm:text-sm text-purple-300 font-mono">
               <div className="mb-1">$ nexus --init</div>
               <div className="mb-1 text-gray-500">Initializing enterprise stack...</div>
               <div className="mb-1 text-green-400">✓ React + Next.js loaded</div>
@@ -308,7 +297,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="glass-panel glow-box p-12 rounded-2xl"
           >
-            <h2 className="text-4xl font-bold mb-6 glow-text">Ready to Build Something Extraordinary?</h2>
+            <h2 className="text-5xl font-bold mb-6 glow-text">Ready to Build Something Extraordinary?</h2>
             <p className="text-xl text-gray-400 mb-8">
               Let's transform your vision into a scalable digital reality
             </p>

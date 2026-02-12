@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Link, useLocation } from "react-router";
 import { useState, useEffect } from "react";
 import { Menu, X, ChevronRight } from "lucide-react";
+import Logo from "./Logo";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,7 +16,7 @@ export default function Navigation() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
+  
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location]);
@@ -43,121 +44,92 @@ export default function Navigation() {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
-              {/* Logo with premium build animation */}
-              <motion.div 
-                className="relative w-12 h-12"
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ 
-                  duration: 0.8,
-                  type: "spring",
-                  stiffness: 200,
-                  damping: 15
-                }}
-              >
-                {/* Rotating border rings */}
-                <motion.div
-                  className="absolute inset-0 rounded-xl border-2 border-purple-500/30"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                />
-                <motion.div
-                  className="absolute inset-1 rounded-lg border border-purple-400/20"
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                />
-                
-                {/* Main logo */}
-                <motion.span
-                  className="absolute inset-0 rounded-xl bg-gradient-to-br from-purple-600 to-purple-900 flex items-center justify-center text-3xl font-bold"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3, duration: 0.5 }}
-                >
-                  N
-                </motion.span>
-                
-                {/* Particle burst effect */}
+              <div className="relative">
+                {/* Sparkling particles around logo */}
                 {[...Array(8)].map((_, i) => (
                   <motion.div
                     key={i}
                     className="absolute w-1 h-1 bg-purple-400 rounded-full"
-                    initial={{ 
-                      x: 24,
-                      y: 24,
-                      opacity: 1,
-                      scale: 1
+                    style={{
+                      left: '50%',
+                      top: '50%',
                     }}
-                    animate={{ 
-                      x: 24 + Math.cos((i / 8) * Math.PI * 2) * 30,
-                      y: 24 + Math.sin((i / 8) * Math.PI * 2) * 30,
-                      opacity: 0,
-                      scale: 0
+                    animate={{
+                      x: [0, Math.cos(i * 45 * Math.PI / 180) * 40, 0],
+                      y: [0, Math.sin(i * 45 * Math.PI / 180) * 40, 0],
+                      opacity: [0, 1, 0],
+                      scale: [0, 1.5, 0],
                     }}
-                    transition={{ 
-                      duration: 0.6,
-                      delay: 0.5 + i * 0.05,
-                      ease: "easeOut"
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      delay: i * 0.2,
+                      ease: "easeInOut",
                     }}
                   />
                 ))}
-              </motion.div>
-              
-              {/* Company Name with creative letter-building animation */}
-              <div>
-                <div className="text-xl font-bold tracking-tight overflow-hidden relative">
-                  {/* Background scan line effect */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent"
-                    initial={{ x: "-100%" }}
-                    animate={{ x: "200%" }}
-                    transition={{ 
-                      duration: 1.5,
-                      delay: 0.6,
-                      ease: "easeInOut"
-                    }}
-                  />
-                  
-                  {/* Letter by letter build with creative effects */}
-                  {["N", "E", "X", "U", "S", " ", "S", "O", "C", "I", "E", "T", "Y"].map((char, i) => (
-                    <motion.span
-                      key={i}
-                      style={{ 
-                        display: 'inline-block',
-                        position: 'relative'
-                      }}
-                      initial={{ 
-                        opacity: 0,
-                        y: -30,
-                        rotateX: -90,
-                        scale: 0
-                      }}
-                      animate={{ 
-                        opacity: 1,
-                        y: 0,
-                        rotateX: 0,
-                        scale: 1
-                      }}
-                      transition={{ 
-                        duration: 0.5,
-                        delay: 0.7 + i * 0.08,
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 20
-                      }}
-                    >
-                      {char === " " ? "\u00A0" : char}
-                    </motion.span>
-                  ))}
-                </div>
                 
-                <motion.div 
-                  className="text-xs text-purple-400 font-mono"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 1.8 }}
+                {/* Orbiting particles */}
+                {[...Array(3)].map((_, i) => (
+                  <motion.div
+                    key={`orbit-${i}`}
+                    className="absolute w-1.5 h-1.5 bg-purple-300 rounded-full"
+                    style={{
+                      left: '50%',
+                      top: '50%',
+                    }}
+                    animate={{
+                      rotate: 360,
+                    }}
+                    transition={{
+                      duration: 3 + i,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    <motion.div
+                      className="w-1.5 h-1.5 bg-purple-300 rounded-full"
+                      style={{
+                        position: 'absolute',
+                        left: `${30 + i * 10}px`,
+                      }}
+                      animate={{
+                        opacity: [0.3, 1, 0.3],
+                      }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    />
+                  </motion.div>
+                ))}
+                
+                {/* Pulsing glow ring */}
+                <motion.div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    boxShadow: '0 0 20px rgba(168, 85, 247, 0.3)',
+                  }}
+                  animate={{
+                    scale: [1, 1.2, 1],
+                    opacity: [0.5, 0.8, 0.5],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+                
+                {/* Static logo */}
+                <motion.div
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ duration: 0.8, type: "spring" }}
+                  className="relative z-10"
                 >
-                  Engineering the Future
+                  <Logo />
                 </motion.div>
               </div>
             </Link>
