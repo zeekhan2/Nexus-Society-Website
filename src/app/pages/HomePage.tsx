@@ -78,11 +78,10 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="mb-6"
+            className="mb-6 mt-10"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-purple-500/30 text-purple-300 text-sm mb-8">
-              <Sparkles className="w-4 h-4" />
-              Engineering the Future Since 2023
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm mb-8">
+              
             </span>
           </motion.div>
 
@@ -309,7 +308,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="glass-panel glow-box p-12 rounded-2xl"
           >
-            <h2 className="text-5xl font-bold mb-6 glow-text">Ready to Build Something Extraordinary?</h2>
+            <h2 className="text-4xl font-bold mb-6 glow-text">Ready to Build Something Extraordinary?</h2>
             <p className="text-xl text-gray-400 mb-8">
               Let's transform your vision into a scalable digital reality
             </p>
