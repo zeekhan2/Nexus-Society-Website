@@ -1,0 +1,215 @@
+/* NEXUS SOCIETY - Futuristic Enterprise Theme */
+
+:root {
+  /* Futuristic Color Palette - Dark Blue Gradient Base */
+  --nexus-deep-black: #0A1628;
+  --nexus-darker-black: #0A0A0F;
+  --nexus-royal-blue: #1E3A8A;
+  --nexus-purple-glow: #8B5CF6;
+  --nexus-violet-neon: #A78BFA;
+  --nexus-electric-blue: #60A5FA;
+  --nexus-purple-dark: #6D28D9;
+  --nexus-purple-light: #C4B5FD;
+  --nexus-neon-pink: #EC4899;
+  --nexus-neon-cyan: #06B6D4;
+  --nexus-teal: #14B8A6;
+  --nexus-cyan: #22D3EE;
+  
+  /* Enhanced Gradients */
+  --nexus-gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  --nexus-gradient-glow: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(109, 40, 217, 0.3) 100%);
+  --nexus-gradient-bg: linear-gradient(180deg, #0A1628 0%, #1E3A8A 50%, #1E40AF 100%);
+  --nexus-gradient-mesh: radial-gradient(at 27% 37%, hsla(272, 83%, 60%, 0.2) 0px, transparent 50%),
+                         radial-gradient(at 97% 21%, hsla(262, 83%, 70%, 0.2) 0px, transparent 50%),
+                         radial-gradient(at 52% 99%, hsla(252, 83%, 50%, 0.2) 0px, transparent 50%),
+                         radial-gradient(at 10% 29%, hsla(242, 83%, 60%, 0.2) 0px, transparent 50%),
+                         radial-gradient(at 80% 80%, hsla(280, 83%, 50%, 0.15) 0px, transparent 50%);
+}
+
+body {
+  background: linear-gradient(180deg, #0A1628 0%, #1E3A8A 50%, #1E40AF 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Enhanced Glassmorphism with Stronger Neon Glow */
+.glass-panel {
+  background: rgba(139, 92, 246, 0.08);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Enhanced Glow Effects - More Intense */
+.glow-text {
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.8),
+               0 0 20px rgba(139, 92, 246, 0.6),
+               0 0 40px rgba(139, 92, 246, 0.4),
+               0 0 80px rgba(139, 92, 246, 0.2);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.8),
+                 0 0 20px rgba(139, 92, 246, 0.6),
+                 0 0 40px rgba(139, 92, 246, 0.4),
+                 0 0 80px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(139, 92, 246, 1),
+                 0 0 30px rgba(139, 92, 246, 0.8),
+                 0 0 60px rgba(139, 92, 246, 0.6),
+                 0 0 100px rgba(139, 92, 246, 0.3);
+  }
+}
+
+.glow-box {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4),
+              0 0 40px rgba(139, 92, 246, 0.3),
+              0 0 60px rgba(139, 92, 246, 0.2),
+              0 0 100px rgba(139, 92, 246, 0.1),
+              inset 0 0 30px rgba(139, 92, 246, 0.08);
+  animation: pulse-box 4s ease-in-out infinite;
+}
+
+@keyframes pulse-box {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4),
+                0 0 40px rgba(139, 92, 246, 0.3),
+                0 0 60px rgba(139, 92, 246, 0.2),
+                0 0 100px rgba(139, 92, 246, 0.1),
+                inset 0 0 30px rgba(139, 92, 246, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.5),
+                0 0 60px rgba(139, 92, 246, 0.4),
+                0 0 90px rgba(139, 92, 246, 0.3),
+                0 0 120px rgba(139, 92, 246, 0.2),
+                inset 0 0 40px rgba(139, 92, 246, 0.12);
+  }
+}
+
+.glow-border {
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3),
+              inset 0 0 20px rgba(139, 92, 246, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glow-border:hover {
+  border-color: rgba(139, 92, 246, 0.6);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5),
+              inset 0 0 30px rgba(139, 92, 246, 0.15);
+}
+
+/* Enhanced Grid Background */
+.grid-background {
+  background-image: 
+    linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  position: relative;
+}
+
+.grid-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  animation: pulse-grid 4s ease-in-out infinite;
+}
+
+@keyframes pulse-grid {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Perspective for 3D effects */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Neon Button Effects */
+button:hover {
+  animation: neon-flicker 0.3s ease-in-out;
+}
+
+@keyframes neon-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+}
+
+/* Scrollbar Glow */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nexus-deep-black);
+  border-left: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--nexus-purple-dark), var(--nexus-purple-glow));
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nexus-purple-glow);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+  color: white;
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(139, 92, 246, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
